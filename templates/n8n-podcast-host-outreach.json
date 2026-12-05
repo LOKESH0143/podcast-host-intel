@@ -1,0 +1,153 @@
+{
+  "name": "Podcast Guest & Sponsor Lead Builder (Apify podcast-host-intel)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "e5f6a7b8-5001-4a00-8001-000000000001",
+      "name": "When clicking 'Execute workflow'",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [180, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/lokesh_chikkula~podcast-host-intel/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "timeout",
+              "value": "120"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"searchQueries\": [\"saas\", \"b2b marketing\"],\n  \"country\": \"us\",\n  \"maxResultsPerQuery\": 25,\n  \"requireEmail\": true,\n  \"activeWithinDays\": 90,\n  \"minEpisodes\": 10,\n  \"includeRecentEpisodes\": 3\n}",
+        "options": {}
+      },
+      "id": "e5f6a7b8-5001-4a00-8001-000000000002",
+      "name": "Extract Podcast Host Leads (podcast-host-intel)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [440, 300],
+      "notesInFlow": true,
+      "notes": "Set HTTP Header Auth credential: Authorization = Bearer <YOUR_APIFY_TOKEN>"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cond-podcast-email",
+              "leftValue": "={{ $json.recordType === 'podcast' && Boolean($json.primaryEmail) }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "e5f6a7b8-5001-4a00-8001-000000000003",
+      "name": "Filter Verified Host Emails",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [720, 300]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "PodcastLeads",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "primaryEmail": "={{ $json.primaryEmail }}",
+            "title": "={{ $json.title }}",
+            "hostOrAuthor": "={{ $json.hostOrAuthor || '' }}",
+            "publishingCadence": "={{ $json.publishingCadence || '' }}",
+            "episodeCount": "={{ $json.episodeCount ?? '' }}",
+            "lastEpisodeDate": "={{ $json.lastEpisodeDate || '' }}",
+            "outreachSignals": "={{ ($json.outreachSignals || []).join(', ') }}",
+            "latestEpisode": "={{ $json.recentEpisodes?.[0]?.title || '' }}",
+            "websiteUrl": "={{ $json.websiteUrl || '' }}",
+            "applePodcastsUrl": "={{ $json.applePodcastsUrl || '' }}"
+          },
+          "matchingColumns": ["primaryEmail"]
+        },
+        "options": {}
+      },
+      "id": "e5f6a7b8-5001-4a00-8001-000000000004",
+      "name": "Save Podcast Leads to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [980, 300]
+    }
+  ],
+  "connections": {
+    "When clicking 'Execute workflow'": {
+      "main": [
+        [
+          {
+            "node": "Extract Podcast Host Leads (podcast-host-intel)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Podcast Host Leads (podcast-host-intel)": {
+      "main": [
+        [
+          {
+            "node": "Filter Verified Host Emails",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Verified Host Emails": {
+      "main": [
+        [
+          {
+            "node": "Save Podcast Leads to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "versionId": "1.0.0",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

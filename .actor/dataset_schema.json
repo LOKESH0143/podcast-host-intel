@@ -1,0 +1,99 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "recordType": {
+        "type": "string",
+        "enum": ["podcast", "error"],
+        "title": "Record Type"
+      },
+      "status": {
+        "type": "string",
+        "enum": ["ok", "error"],
+        "title": "Status"
+      },
+      "appleId": { "type": ["string", "null"], "title": "Apple Podcast ID" },
+      "title": { "type": ["string", "null"], "title": "Podcast Title" },
+      "hostOrAuthor": { "type": ["string", "null"], "title": "Host / Author" },
+      "ownerName": { "type": ["string", "null"], "title": "Owner Name" },
+      "primaryEmail": { "type": ["string", "null"], "title": "Primary Email" },
+      "allEmails": {
+        "type": "array",
+        "items": { "type": "string" },
+        "title": "All Emails"
+      },
+      "websiteUrl": { "type": ["string", "null"], "title": "Website URL" },
+      "rssFeedUrl": { "type": ["string", "null"], "title": "RSS Feed URL" },
+      "applePodcastsUrl": { "type": ["string", "null"], "title": "Apple Podcasts URL" },
+      "artworkUrl": { "type": ["string", "null"], "title": "Artwork URL" },
+      "hostingPlatform": { "type": ["string", "null"], "title": "Hosting Platform" },
+      "country": { "type": ["string", "null"], "title": "Country" },
+      "language": { "type": ["string", "null"], "title": "Language" },
+      "primaryGenre": { "type": ["string", "null"], "title": "Primary Genre" },
+      "genres": {
+        "type": "array",
+        "items": { "type": "string" },
+        "title": "Genres"
+      },
+      "explicit": { "type": ["boolean", "null"], "title": "Explicit" },
+      "episodeCount": { "type": ["integer", "null"], "title": "Episode Count" },
+      "lastEpisodeDate": { "type": ["string", "null"], "title": "Last Episode Date" },
+      "daysSinceLastEpisode": { "type": ["integer", "null"], "title": "Days Since Last Episode" },
+      "isActive": { "type": ["boolean", "null"], "title": "Is Active" },
+      "avgDaysBetweenEpisodes": { "type": ["number", "null"], "title": "Avg Days Between Episodes" },
+      "publishingCadence": { "type": ["string", "null"], "title": "Publishing Cadence" },
+      "avgEpisodeDurationMinutes": { "type": ["number", "null"], "title": "Avg Duration (min)" },
+      "socialLinks": { "type": ["object", "null"], "title": "Social Links" },
+      "outreachSignals": {
+        "type": "array",
+        "items": { "type": "string" },
+        "title": "Outreach Signals"
+      },
+      "description": { "type": ["string", "null"], "title": "Description" },
+      "recentEpisodes": {
+        "type": "array",
+        "items": { "type": "object" },
+        "title": "Recent Episodes"
+      },
+      "rssStatus": { "type": ["string", "null"], "title": "RSS Status" },
+      "rawInput": { "type": ["string", "null"], "title": "Raw Input" },
+      "error": { "type": ["string", "null"], "title": "Error" },
+      "scrapedAt": { "type": "string", "title": "Scraped At" }
+    },
+    "required": ["recordType", "status"]
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "title",
+          "hostOrAuthor",
+          "primaryEmail",
+          "publishingCadence",
+          "episodeCount",
+          "lastEpisodeDate",
+          "hostingPlatform",
+          "outreachSignals",
+          "websiteUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "title": { "label": "Podcast", "format": "text" },
+          "hostOrAuthor": { "label": "Host", "format": "text" },
+          "primaryEmail": { "label": "Email", "format": "text" },
+          "publishingCadence": { "label": "Cadence", "format": "text" },
+          "episodeCount": { "label": "Episodes", "format": "number" },
+          "lastEpisodeDate": { "label": "Last Episode", "format": "date" },
+          "hostingPlatform": { "label": "Host Platform", "format": "text" },
+          "outreachSignals": { "label": "PR Signals", "format": "array" },
+          "websiteUrl": { "label": "Website", "format": "link" }
+        }
+      }
+    }
+  }
+}

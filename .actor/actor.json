@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "podcast-host-intel",
+  "title": "Podcast Directory & Host Email Lead Extractor",
+  "description": "Fast, browserless, proxy-free Apple Podcasts + RSS lead extractor: discovers podcasts by keyword or ID, extracts host emails, websites, social profiles, publishing cadence, episode stats, hosting platform, and guest/sponsor outreach signals.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024,
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "./Dockerfile"
+}

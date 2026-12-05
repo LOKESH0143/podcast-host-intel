@@ -1,0 +1,82 @@
+{
+  "title": "Podcast Directory & Host Email Lead Extractor Input",
+  "description": "Search Apple Podcasts by keyword and/or provide direct Apple Podcast URLs, IDs, or RSS feed URLs to extract host emails, publishing cadence, social profiles, and PR outreach signals.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "searchQueries": {
+      "title": "Search keywords (Apple Podcasts)",
+      "type": "array",
+      "description": "Keywords searched against the official Apple Podcasts iTunes Search API (e.g. 'saas', 'b2b marketing', 'ai founders').",
+      "editor": "stringList",
+      "default": ["saas"],
+      "prefill": ["saas"]
+    },
+    "podcastUrlsOrIds": {
+      "title": "Direct Apple Podcast URLs, IDs, or RSS feed URLs",
+      "type": "array",
+      "description": "Optional list of Apple Podcasts URLs (https://podcasts.apple.com/us/podcast/.../id916927819), numeric IDs (916927819), or direct RSS XML feed URLs.",
+      "editor": "stringList",
+      "default": []
+    },
+    "country": {
+      "title": "Apple Podcasts country code",
+      "type": "string",
+      "description": "ISO-2 storefront country code (e.g. 'us', 'gb', 'ca', 'au', 'in').",
+      "default": "us",
+      "editor": "textfield"
+    },
+    "maxResultsPerQuery": {
+      "title": "Max results per search query",
+      "type": "integer",
+      "description": "Maximum number of podcasts returned per search query (1 to 200).",
+      "default": 25,
+      "minimum": 1,
+      "maximum": 200
+    },
+    "requireEmail": {
+      "title": "Only return podcasts with a contact email",
+      "type": "boolean",
+      "description": "If enabled, podcasts without an extracted host/contact email are filtered out and NOT charged.",
+      "default": false
+    },
+    "activeWithinDays": {
+      "title": "Active within last N days",
+      "type": "integer",
+      "description": "Optional filter to keep only active shows that published an episode within the last N days (e.g. 90). Filtered shows are not charged.",
+      "minimum": 1,
+      "maximum": 3650
+    },
+    "minEpisodes": {
+      "title": "Minimum episode count",
+      "type": "integer",
+      "description": "Optional filter to keep only established shows with at least N episodes (e.g. 10). Filtered shows are not charged.",
+      "minimum": 1,
+      "maximum": 10000
+    },
+    "includeRecentEpisodes": {
+      "title": "Recent episodes per podcast",
+      "type": "integer",
+      "description": "Number of latest episode summaries to attach inside each podcast record (0 to 20).",
+      "default": 5,
+      "minimum": 0,
+      "maximum": 20
+    },
+    "maxConcurrency": {
+      "title": "Max concurrent RSS fetches",
+      "type": "integer",
+      "description": "Maximum number of podcast RSS feeds fetched in parallel.",
+      "default": 5,
+      "minimum": 1,
+      "maximum": 15
+    },
+    "requestTimeoutMs": {
+      "title": "Request timeout (ms)",
+      "type": "integer",
+      "description": "HTTP request timeout per iTunes/RSS request in milliseconds.",
+      "default": 15000,
+      "minimum": 2000,
+      "maximum": 60000
+    }
+  }
+}

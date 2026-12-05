@@ -1,0 +1,12 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Podcast Directory & Host Email Lead Extractor Output",
+  "description": "Enriched podcast contact records stored in the default dataset.",
+  "properties": {
+    "dataset": {
+      "type": "string",
+      "title": "Podcast Leads Dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}
